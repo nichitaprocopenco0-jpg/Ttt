@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Ты меня любишь? ❤️</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    margin-top:120px;
+    background:#fff0f5;
+}
+
+h1{
+    font-size:80px; /* увеличили вопрос */
+}
+
+button{
+    padding:15px 30px;
+    font-size:22px;
+    margin:15px;
+    cursor:pointer;
+    border:none;
+    border-radius:12px;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#888;
+    color:white;
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ты меня любишь? ❤️</h1>
+
+<button id="yes" onclick="love()">Да</button>
+<button id="no" onmouseover="run()">Нет</button>
+
+<script>
+
+let runCount = 0;
+
+function love(){
+    alert("Я тоже тебя люблю ❤️");
+}
+
+function run(){
+    const btn = document.getElementById("no");
+
+    if(runCount >= 6){
+        btn.style.display = "none"; // исчезает
+        return;
+    }
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    runCount++;
+}
+
+</script>
+
+</body>
+</html>
